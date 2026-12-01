@@ -13,6 +13,13 @@ export function loadShop(root, cfg) {
   const live = cfg.shopStatus === 'live';
   const registered = cfg.registrationStatus === 'registered';
 
+  // Drop-edition products stay hidden until registration completes, so the site
+  // makes no public commitment to a specific future Drop before then.
+  if (!registered && shop.hideDropEditionsUntilRegistered) {
+    shop.products = shop.products.filter((p) => !p.dropEdition);
+    shop.groups = shop.groups.filter((g) => g.id !== 'drop');
+  }
+
   // ---- Safety gate: the shop cannot go live with sample content ----
   const problems = [];
   if (!['preview', 'live'].includes(cfg.shopStatus)) problems.push(`site.config.json shopStatus must be "preview" or "live" (got "${cfg.shopStatus}")`);
