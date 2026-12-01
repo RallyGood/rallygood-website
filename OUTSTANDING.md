@@ -82,3 +82,9 @@ Built on branch `feat/allocation-explainer` as an unmerged pull request. Raf mer
 **Mockup:** the generated allocation mockup is a layout and interaction reference only and should be attached to the pull request with that label. Its colours, icons, wordmark and text were not used.
 
 **Approval trail:** see `docs/internal/islamic-giving-internal.md` for the internal record separating religious review, trustee approval, accounting review and technical implementation.
+
+
+## Hidden until registration (1 December 2026)
+
+- Drop-edition tees (Lebanon, Palestine) are hidden while `registrationStatus` is `pending`, controlled by `hideDropEditionsUntilRegistered` in `config/shop.json`. They reappear automatically once registered. Set the flag to `false` to show them earlier.
+- The Give Monthly demonstration form is replaced by a "Tell me when monthly giving opens" panel. The `DEMO_MONTHLY` component is unchanged and can be put back in `src/give-monthly.page` when monthly giving launches.

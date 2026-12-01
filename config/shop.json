@@ -1,4 +1,5 @@
 {
+  "hideDropEditionsUntilRegistered": true,
   "_readme": [
     "Single source of truth for the shop. scripts/shop.mjs builds the shop page, every product page and the homepage block from this file.",
     "Every product starts with detailsStatus and imagesStatus set to 'sample'. Replace the text/numbers/images, then set them to 'confirmed'.",

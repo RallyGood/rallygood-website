@@ -50,7 +50,7 @@ else if (fs.existsSync(sm)) {
 
 // pre-launch disclosures must stay while registration is pending
 if (pending) {
-  const need = { 'give-monthly.html': [/not accepting donations/i, /demonstration/i], 'transparency.html': [/pending/i, /not being accepted|not accepting/i], 'drops.html': [/no donations are being taken|illustrative/i], 'get-involved.html': [/not (yet )?accepting donations/i], 'about.html': [/registration is pending/i] };
+  const need = { 'give-monthly.html': [/not accepting donations/i, /not open yet|demonstration/i], 'transparency.html': [/pending/i, /not being accepted|not accepting/i], 'drops.html': [/no donations are being taken|illustrative/i], 'get-involved.html': [/not (yet )?accepting donations/i], 'about.html': [/registration is pending/i] };
   for (const [page, res] of Object.entries(need)) {
     const f = path.join(dist, page);
     if (!fs.existsSync(f)) { fail(`${page}: missing`); continue; }
